@@ -14,6 +14,16 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::get('/', function () {
+    return response()->json([
+        'status' => true,
+        'message' => 'Server sudah berjalan',
+    ], 200);
 });
+
+// PART 4
+Route::get('/api/student', [StudentController::class, 'index']);
+Route::get('/api/student/{id}', [StudentController::class, 'show'])->name("show.student");
+Route::put('/api/student/update/{id}', [StudentController::class, 'update'])->name("update.student");
+Route::delete('/api/student/delete/{id}', [StudentController::class, 'destroy'])->name("destroy.student");
+Route::post('/api/student/store', [StudentController::class, 'store'])->name("store.student");
